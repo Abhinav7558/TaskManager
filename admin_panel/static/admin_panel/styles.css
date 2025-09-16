@@ -5,26 +5,36 @@ body {
 
 nav {
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
-    border-bottom: 1px solid #ddd;
 }
 
 .nav-left {
     font-weight: bold;
-    font-size: 1.2em;
+    font-size: 20px;
+}
+
+.nav-right {
+    display: flex;    
+    align-items: center;
+    gap: 20px;
 }
 
 .nav-right a {
-    margin-left: 20px;
     text-decoration: none;
     color: #333;
 }
 
-.nav-right a:hover {
-    color: #007bff;
+.nav-right .logout-form {
+    display: flex;      
+    margin: 0;
 }
+
+.nav-right .logout-form a {
+    cursor: pointer;
+}
+
 
 table {
     border-collapse: collapse;
@@ -51,4 +61,29 @@ th {
     min-height: 70vh;
     text-align: center; 
 }
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.center form {
+    display: flex;
+    flex-direction: column;
+}
+
+.center .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.center form button {
+    align-self: center;  /* centers the button relative to inputs */
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
 
