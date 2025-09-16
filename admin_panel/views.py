@@ -33,6 +33,42 @@ def dashboard(request):
 
 @superadmin_required
 def manage_users(request):
+    if request.method == "POST":
+        action = request.POST.get("action")
+        user_id = request.POST.get("user_id")
+
+        # Delete user
+        if action == "delete" and user_id:
+            user = get_object_or_404(User, id=user_id)
+            user.delete()
+            return redirect('admin_manage_users')
+
+        # Update roles
+        elif action == "update_role" and user_id:
+            user = get_object_or_404(User, id=user_id)
+            user.is_staff = bool(request.POST.get("is_staff"))
+            user.is_superuser = bool(request.POST.get("is_superuser"))
+            user.save()
+            return redirect('admin_manage_users')
+
+        # Create new user
+        elif action == "create":
+            username = request.POST.get("username")
+            email = request.POST.get("email")
+            password = request.POST.get("password")
+            is_staff = bool(request.POST.get("is_staff"))
+            is_superuser = bool(request.POST.get("is_superuser"))
+
+            if username and password:
+                User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password,
+                    is_staff=is_staff,
+                    is_superuser=is_superuser
+                )
+            return redirect('admin_manage_users')
+
     users = User.objects.all()
     return render(request, "admin_panel/users.html", {"users": users})
 
