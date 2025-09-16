@@ -1,0 +1,14 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.username }}</h1>
+<p>
+    {% if user.is_superuser %}
+        You are logged in as <strong>SuperAdmin</strong>.
+    {% elif user.is_staff %}
+        You are logged in as <strong>Admin</strong>.
+    {% else %}
+        You are a normal user.
+    {% endif %}
+</p>
+{% endblock %}

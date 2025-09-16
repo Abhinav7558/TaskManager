@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include, re_path
+from django.contrib.auth import views as auth_views
 from rest_framework import permissions
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
@@ -28,5 +29,7 @@ urlpatterns = [
     path('token/',  TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include('users.urls')),
-    path('api/tasks/', include('tasks.urls'))
+    path('api/tasks/', include('tasks.urls')),
+    path("admin-panel/", include("admin_panel.urls")),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]

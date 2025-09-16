@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 15px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'admin_manage_tasks' %}">Tasks</a>
+        {% if user.is_superuser %}
+            <a href="{% url 'admin_manage_users' %}">Users</a>
+        {% endif %}
+        <!-- <a href="{% url 'logout' %}">Logout</a> -->
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>
