@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'admin_panel/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            TaskManager
+        </div>
+        <div class="nav-right">
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <a href="{% url 'admin_manage_tasks' %}">Tasks</a>
+            {% if user.is_superuser %}
+                <a href="{% url 'admin_manage_users' %}">Users</a>
+            {% endif %}
+            <form action="{% url 'admin_logout' %}" method="post" class="logout-form">
+                {% csrf_token %}
+                <a href="#" onclick="this.closest('form').submit(); return false;">Logout</a>
+            </form>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

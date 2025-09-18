@@ -1,0 +1,55 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<h2>All Users</h2>
+
+<!-- Create User Form -->
+<h3>Create New User</h3>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="create">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <label><input type="checkbox" name="is_staff"> Staff</label>
+    <label><input type="checkbox" name="is_superuser"> Superuser</label>
+    <button type="submit">Create</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>is_staff</th>
+        <th>is_superuser</th>
+        <th>Actions</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.is_staff }}</td>
+        <td>{{ u.is_superuser }}</td>
+        <td>
+            <!-- Delete -->
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <button type="submit">Delete</button>
+            </form>
+
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_role">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <label><input type="checkbox" name="is_staff" {% if u.is_staff %}checked{% endif %}> Staff</label>
+                <label><input type="checkbox" name="is_superuser" {% if u.is_superuser %}checked{% endif %}> Superuser</label>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No users found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

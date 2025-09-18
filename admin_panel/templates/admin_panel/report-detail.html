@@ -1,0 +1,12 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Task Report{% endblock %}
+{% block content %}
+<h2>Task: {{ task.title }}</h2>
+<p><strong>Description:</strong> {{ task.description }}</p>
+<p><strong>Assigned To:</strong> {{ task.assigned_to.username }}</p>
+<p><strong>Status:</strong> {{ task.status }}</p>
+<p><strong>Completion Report:</strong></p>
+<p>{{ task.completion_report|linebreaks }}</p>
+<p><strong>Worked Hours:</strong> {{ task.worked_hours }}</p>
+<a href="{% url 'admin_manage_tasks' %}">Back to Tasks</a>
+{% endblock %}
