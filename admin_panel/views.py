@@ -72,13 +72,86 @@ def manage_users(request):
     users = User.objects.all()
     return render(request, "admin_panel/users.html", {"users": users})
 
-@admin_required
+@superadmin_required
 def manage_tasks(request):
-    if request.user.is_superuser:
-        tasks = Task.objects.all()
-    else:
-        tasks = Task.objects.all()
-    return render(request, "admin_panel/tasks.html", {"tasks": tasks})
+    users = User.objects.all()
+    tasks = Task.objects.all()
+
+    if request.method == "POST":
+        action = request.POST.get("action")
+        task_id = request.POST.get("task_id")
+
+        # Create task
+        if action == "create":
+            title = request.POST.get("title")
+            description = request.POST.get("description")
+            assigned_to_id = request.POST.get("assigned_to")
+            due_date = request.POST.get("due_date")
+            assigned_to = User.objects.get(id=assigned_to_id)
+            Task.objects.create(title=title, description=description, assigned_to=assigned_to, due_date=due_date)
+            return redirect("admin_manage_tasks")
+
+        # Update task
+        elif action == "update" and task_id:
+            task = get_object_or_404(Task, id=task_id)
+            title = request.POST.get("title")
+            if title:
+                task.title = title
+
+            description = request.POST.get("description")
+            if description:
+                task.description = description
+
+            task.status = request.POST.get("status")
+            assigned_to_id = request.POST.get("assigned_to")
+            if assigned_to_id:                     
+                task.assigned_to = User.objects.get(id=assigned_to_id)
+
+            task.worked_hours = request.POST.get("worked_hours") or None
+            task.completion_report = request.POST.get("completion_report") or ""
+
+            task.save()
+            return redirect("admin_manage_tasks")
+
+        # Delete task
+        elif action == "delete" and task_id:
+            task = get_object_or_404(Task, id=task_id)
+            task.delete()
+            return redirect("admin_manage_tasks")
+
+    return render(request, "admin_panel/tasks.html", {"tasks": tasks, "users": users})
+
+@admin_required
+def manage_tasks_admin(request):
+    # Get all users assigned to this admin
+    users = User.objects.filter(userprofile__assigned_admin=request.user)
+    tasks = Task.objects.filter(assigned_to__in=users)
+
+    if request.method == "POST":
+        action = request.POST.get("action")
+        task_id = request.POST.get("task_id")
+
+        # Create task for assigned user
+        if action == "create":
+            title = request.POST.get("title")
+            description = request.POST.get("description")
+            assigned_to_id = request.POST.get("assigned_to")
+            due_date = request.POST.get("due_date")
+            assigned_to = User.objects.get(id=assigned_to_id)
+            Task.objects.create(title=title, description=description, assigned_to=assigned_to, due_date=due_date)
+            return redirect("admin_manage_tasks_admin")
+
+        # Update task (status, report, worked_hours)
+        elif action == "update" and task_id:
+            task = get_object_or_404(Task, id=task_id)
+            task.status = request.POST.get("status")
+            task.completion_report = request.POST.get("completion_report")
+            task.worked_hours = request.POST.get("worked_hours") or None
+            task.save()
+            return redirect("admin_manage_tasks_admin")
+
+    return render(request, "admin_panel/tasks_admin.html", {"tasks": tasks, "users": users})
+
 
 @admin_required
 def view_report(request, task_id):
